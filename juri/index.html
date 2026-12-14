@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juri · AI for law offices</title>
+<meta name="description" content="Juri is AI for law offices. It reads what clients send, checks the facts against the documents, fills in the forms and gets each case ready for a lawyer to decide.">
+<meta name="theme-color" content="#0e1a2f">
+<meta property="og:title" content="Juri · AI for law offices">
+<meta property="og:description" content="The file is ready before your lawyer opens it.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1a2f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='600' text-anchor='middle' fill='%23d8b56d'%3EJ%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7.500l8.500 6 8.500-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.500a8 8 0 01-11.800 7L4 20l1.500-4.200A8 8 0 1120 11.500z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2.200 2A16.500 16.500 0 014.500 5.700a2 2 0 012-2.200z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 10h7M8.500 14h7M8.500 18h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10.500 5 8 4.500 4 4.500v14c4 0 6.500.500 8 2 1.500-1.500 4-2 8-2v-14c-4 0-6.500.500-8 2zM12 6.500v14"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 21V5.500a1.500 1.500 0 011.500-1.500h8A1.500 1.500 0 0115 5.500V21M15 10h3.500a1.500 1.500 0 011.500 1.500V21M2.500 21h19M8 8.500h3M8 12.500h3M8 16.500h3"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6a3 3 0 005 0zM19 7l-2.500 6a3 3 0 005 0z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 006.400 0l3-3a4.500 4.500 0 00-6.400-6.400l-1 1M14 10a4.500 4.500 0 00-6.400 0l-3 3a4.500 4.500 0 006.400 6.400l1-1"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.500" y="5" width="7" height="14" rx="1.500"/><rect x="13.500" y="5" width="7" height="14" rx="1.500"/><path d="M6 9.500h2M6 13h2M16 9.500h2M16 13h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0013 0M12 17.500V21M9 21h6"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="12" r="2.500"/><path d="M6 8.500v7M8.500 6H12a3.500 3.500 0 013.500 3.500M8.500 18H12a3.500 3.500 0 003.500-3.500"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.500a4.500 4.500 0 01-.700-8.950 5.500 5.500 0 0110.700 1.200A3.900 3.900 0 0116.500 18.500z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.500c0 4.300-2.900 8-7 9.500-4.100-1.500-7-5.200-7-9.500V6z"/><path d="M9 12l2.200 2.200L15 10.400"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.500"/><path d="M5 20a7 7 0 0114 0"/><path d="M16.500 13.500l1.800 1.800 3.200-3.300"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 13.500V11a3 3 0 116 0v2.500M6 13.500h12a1.500 1.500 0 011.500 1.500v2h-15v-2A1.500 1.500 0 016 13.500zM5 20.500h14"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.500 13l2.700-7.200A2 2 0 018 4.500h8a2 2 0 011.800 1.300L20.500 13v4.500a2 2 0 01-2 2h-13a2 2 0 01-2-2zM3.500 13h5l1 2.500h5l1-2.500h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4.500M12 17.500v.010"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Juri, to the top of the page"><span class="mark">J</span>Juri</a>
+    <nav aria-label="Sections">
+      <a href="#brains">How it works</a>
+      <a href="#does">What Juri does</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pilot">Pilot</a>
+    </nav>
+    <a class="btn gold small" href="#pilot">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ hero -->
+<div class="hero dark" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow reveal">AI for law offices</div>
+      <h1 class="reveal d1">The file is ready <span>before your lawyer opens it.</span></h1>
+      <p class="lead reveal d2">Juri is AI for law offices. It learns the law your office works with and the way your office handles a case. Then it reads what clients send, pulls the facts together, fills in the forms and hands your lawyer a file that is ready to decide on.</p>
+      <div class="cta-row reveal d3">
+        <a class="btn gold" href="#pilot">Book a 30-minute demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#brains">See how it works</a>
+      </div>
+      <ul class="hero-notes reveal d3">
+        <li><svg class="ico"><use href="#i-link"/></svg>Every fact links to its document</li>
+        <li><svg class="ico"><use href="#i-lock"/></svg>Client details stay in your office</li>
+        <li><svg class="ico"><use href="#i-hand"/></svg>Only a lawyer sends anything</li>
+      </ul>
+    </div>
+
+    <div class="mock reveal d2" role="img" aria-label="An example of a case Juri has prepared: what the client sent, the facts Juri found and the documents they came from, and what is ready for the lawyer.">
+      <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><b>Katz · new enquiry</b><span class="tag green"><svg class="ico"><use href="#i-check"/></svg>Prepared in 3 minutes</span></div>
+      <div class="mock-body">
+        <div class="mock-col">
+          <div class="mock-label">What the client sent</div>
+          <div class="src"><svg class="ico"><use href="#i-mail"/></svg><div><b>Email</b><span>"Hello, I was told that I may be entitled to…"</span></div></div>
+          <div class="src"><svg class="ico"><use href="#i-chat"/></svg><div><b>WhatsApp</b><span>3 messages, 2 photos</span></div></div>
+          <div class="src"><svg class="ico"><use href="#i-phone"/></svg><div><b>Phone call</b><span>6 minutes, transcribed</span></div></div>
+          <div class="src"><svg class="ico"><use href="#i-file"/></svg><div><b>4 documents</b><span>Scans and PDFs, two languages</span></div></div>
+        </div>
+        <div class="mock-col">
+          <div class="mock-label">What Juri found</div>
+          <div class="fact"><div><small>Client</small><b>Tamar Katz, born 3 Jan 1985</b></div><span class="tag gold"><svg class="ico"><use href="#i-link"/></svg>ID card</span></div>
+          <div class="fact"><div><small>Mother</small><b>Ruth Shapira, born 14 Sep 1952</b></div><span class="tag gold"><svg class="ico"><use href="#i-link"/></svg>Birth record</span></div>
+          <div class="fact"><div><small>Marriage</small><b>12 June 2012, Tel Aviv</b></div><span class="tag gold"><svg class="ico"><use href="#i-link"/></svg>Certificate</span></div>
+          <div class="fact warn"><div><small>To check</small><b>The address differs in two documents</b></div><span class="tag amber"><svg class="ico"><use href="#i-alert"/></svg>Differs</span></div>
+          <div class="mock-label">Ready for the lawyer</div>
+          <div class="ready"><span class="tag">2 forms filled in</span><span class="tag">3 documents to request</span><span class="tag">Reply drafted, not sent</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="wrap channels">
+      <span>Works with what your clients already use</span>
+      <ul>
+        <li><svg class="ico"><use href="#i-mail"/></svg>Email</li>
+        <li><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</li>
+        <li><svg class="ico"><use href="#i-phone"/></svg>Phone calls</li>
+        <li><svg class="ico"><use href="#i-file"/></svg>Scans and PDFs</li>
+        <li><svg class="ico"><use href="#i-form"/></svg>Official forms</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ the problem -->
+<section class="problem">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">The problem</div>
+      <h2>Lawyers spend a lot of their day on work that isn't law</h2>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><div class="num">Reading</div><h3>Someone has to read all of it</h3><p>Clients send things in pieces: an email on Monday, three WhatsApp photos on Wednesday, a phone call the week after. Often it comes in more than one language.</p></div>
+      <div class="card reveal d1"><div class="num">Chasing</div><h3>Then something is missing</h3><p>A date on one certificate doesn't match the other, or a document never arrived. The office writes back to ask, and the file sits until the client answers.</p></div>
+      <div class="card reveal d2"><div class="num">Retyping</div><h3>And then come the forms</h3><p>The same names, dates and addresses get typed into one official form after another, once for every person in the case.</p></div>
+    </div>
+    <p class="after reveal">None of this takes a law degree, but all of it has to be done carefully. <em>That is the part Juri takes over.</em></p>
+  </div>
+</section>
+
+<!-- ============================================================ two brains -->
+<section class="brains" id="brains">
+  <div class="wrap">
+    <div class="head center reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>Juri has two brains, and it keeps them apart</h2>
+      <p class="lead">One learns the law from public sources. The other works on your cases, inside your office. Because the two are separate, Juri can know the law well without your clients' details going anywhere.</p>
+    </div>
+    <div class="brain-grid">
+      <div class="brain reveal">
+        <div class="brain-top"><span class="badge"><svg class="ico"><use href="#i-book"/></svg></span><h3>The public brain</h3></div>
+        <div class="does">Learns the law</div>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Reads the statutes and the official guidance from the authorities</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Lays out each procedure: who qualifies and what the steps are</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Knows which documents and forms each procedure needs</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Shows where each rule comes from, so your lawyers can check it</li>
+        </ul>
+        <div class="holds"><svg class="ico"><use href="#i-shield"/></svg>No client data in here</div>
+      </div>
+      <div class="plus" aria-hidden="true"><span>+</span></div>
+      <div class="brain private reveal d1">
+        <div class="brain-top"><span class="badge"><svg class="ico"><use href="#i-office"/></svg></span><h3>The private brain</h3></div>
+        <div class="does">Works on your cases</div>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Reads and translates emails, messages, scans and phone calls</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Picks out the facts: who, when and where</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Puts the case together and fills in the forms</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Picks up how your office does things, down to your templates</li>
+        </ul>
+        <div class="holds"><svg class="ico"><use href="#i-lock"/></svg>Runs inside your office</div>
+      </div>
+    </div>
+    <div class="together reveal">
+      <span class="badge"><svg class="ico"><use href="#i-scale"/></svg></span>
+      <p>Put the two together and you get each client's facts next to what the law requires. That is what a lawyer needs in order to decide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ what Juri does -->
+<section id="does">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">What Juri does</div>
+      <h2>The jobs Juri takes off your desk</h2>
+      <p class="lead">Six things that someone in your office does by hand today.</p>
+    </div>
+    <div class="does-grid">
+      <div class="cap reveal"><span class="badge"><svg class="ico"><use href="#i-inbox"/></svg></span><h3>Reads what clients send</h3><p>Emails, WhatsApp messages, photos, scans and PDFs, in whatever language they arrive. It copes with handwriting and old documents too.</p></div>
+      <div class="cap reveal d1"><span class="badge"><svg class="ico"><use href="#i-mic"/></svg></span><h3>Writes up the phone calls</h3><p>Calls are transcribed, so what the client said on the phone ends up in the file with everything else.</p></div>
+      <div class="cap reveal d2"><span class="badge"><svg class="ico"><use href="#i-link"/></svg></span><h3>Shows where each fact came from</h3><p>Every name, date and place is linked to the document it was read from. Click one and you see the exact line.</p></div>
+      <div class="cap reveal"><span class="badge"><svg class="ico"><use href="#i-compare"/></svg></span><h3>Spots what doesn't match</h3><p>It compares the documents with each other and with what the client told you, and lists every difference. Better that you find them than the authority does.</p></div>
+      <div class="cap reveal d1"><span class="badge"><svg class="ico"><use href="#i-pen"/></svg></span><h3>Fills in the forms</h3><p>Official forms are filled in from the facts in the case. Where Juri couldn't fill a field, it tells you which one and why.</p></div>
+      <div class="cap reveal d2"><span class="badge"><svg class="ico"><use href="#i-flow"/></svg></span><h3>Learns how your office works</h3><p>Show it your steps, templates and checklists and it follows them, so the routine work stops landing on a person. It also points out steps nobody really needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ how a case moves -->
+<section class="flow">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Who does what</div>
+      <h2>Juri gets the file ready, and the lawyer decides</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="who">Juri</div><h3>Notices a new enquiry</h3><p>A client writes or calls. Juri picks it up and tells the lawyer in one line what it's about.</p></div>
+      <div class="step lawyer reveal d1"><div class="who">The lawyer</div><h3>Says "work on it"</h3><p>Or decides to skip it. Juri doesn't start on a case until a lawyer tells it to.</p></div>
+      <div class="step reveal d2"><div class="who">Juri</div><h3>Gets the file ready</h3><p>The facts, the open questions, the documents still to ask for, the filled-in forms and a draft reply to the client.</p></div>
+      <div class="step lawyer reveal d3"><div class="who">The lawyer</div><h3>Decides and sends</h3><p>The lawyer checks the facts against the documents, makes the legal call and sends the reply under their own name.</p></div>
+    </div>
+    <div class="promise reveal"><svg class="ico"><use href="#i-hand"/></svg>Juri only writes drafts. Nothing goes to a client or an authority unless a lawyer sends it.</div>
+  </div>
+</section>
+
+<!-- ============================================================ grounding -->
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Checking Juri's work</div>
+      <h2>You can check everything Juri tells you</h2>
+      <p class="lead">AI can sound confident and still be wrong, and legal work can't run on that. So Juri shows each fact next to the line of the document it was read from. Checking one takes a second.</p>
+      <ul class="ticks">
+        <li><svg class="ico"><use href="#i-check"/></svg>If a fact comes only from what the client said, Juri marks it that way</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>When two documents disagree, you see them side by side</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>When Juri doesn't know something, it asks instead of guessing</li>
+      </ul>
+    </div>
+    <div class="ground reveal d1" role="img" aria-label="A scanned certificate on the left with one line highlighted, and on the right the fact Juri read from that line.">
+      <div class="doc">
+        <div class="title"><svg class="ico"><use href="#i-file"/></svg>Marriage certificate</div>
+        … appeared before the registrar and declared their marriage. The marriage took place on <mark>the twelfth of June 2012 in Tel Aviv</mark>, between Yoav Katz and Tamar Shapira, daughter of Avi and Ruth …
+      </div>
+      <div>
+        <div class="row"><small>Client</small><b>Tamar Katz (born Shapira)</b></div>
+        <div class="row on"><small>Marriage</small><b>12 June 2012, Tel Aviv</b><span class="from"><svg class="ico"><use href="#i-link"/></svg>Marriage certificate, page 1</span></div>
+        <div class="row"><small>Spouse</small><b>Yoav Katz</b></div>
+        <div class="row"><small>Parents</small><b>Avi and Ruth Shapira</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ privacy -->
+<section class="privacy dark" id="privacy">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Privacy</div>
+      <h2>Your clients' details stay in your office</h2>
+      <p class="lead">Juri reads client files inside your office. It does use an outside AI model for part of the work, but before any text is sent out, names and identifying details are swapped for placeholders. The model has no way of knowing who your client is.</p>
+      <ul class="ticks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Names, ID numbers and contact details are replaced</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Dates and places are left in, because the law depends on them</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>The real names are put back only inside your office</li>
+      </ul>
+      <div class="proof"><b>0 of 65</b><span>names reached the outside model when we tested this on six cases.</span></div>
+    </div>
+    <div class="redact reveal d1">
+      <div class="pane">
+        <div class="title"><svg class="ico"><use href="#i-office"/></svg>In your office</div>
+        <b>Tamar Katz</b>, born 1985 in Tel Aviv, writes about her mother <b>Ruth Shapira</b>. She can be reached at <b>054-778-1234</b>, and her ID number is <b>03456789-1</b>.
+      </div>
+      <div class="arrow"><svg class="ico"><use href="#i-lock"/></svg>Names and numbers are replaced here</div>
+      <div class="pane out">
+        <div class="title"><svg class="ico"><use href="#i-cloud"/></svg>What the outside AI model sees</div>
+        <code>[NAME_1]</code>, born 1985 in Tel Aviv, writes about her mother <code>[NAME_2]</code>. She can be reached at <code>[PHONE_1]</code>, and her ID number is <code>[ID_1]</code>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ control -->
+<section class="control">
+  <div class="wrap">
+    <div class="head center reveal">
+      <div class="eyebrow">The lawyer stays in charge</div>
+      <h2>Your name is on the work, so you stay in control of it</h2>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><span class="badge"><svg class="ico"><use href="#i-pen"/></svg></span><h3>Juri never sends anything</h3><p>Every reply is saved as a draft. A lawyer reads it, edits it and sends it under their own name.</p></div>
+      <div class="card reveal d1"><span class="badge"><svg class="ico"><use href="#i-hand"/></svg></span><h3>It waits to be told</h3><p>When a new enquiry comes in, Juri tells you about it and waits. It starts work only after a lawyer says so.</p></div>
+      <div class="card reveal d2"><span class="badge"><svg class="ico"><use href="#i-stamp"/></svg></span><h3>A lawyer signs off the rules</h3><p>What Juri learned about the law is laid out as a map, with the source next to every rule. Your lawyers can read it, correct it and sign it off.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ where it works today -->
+<section class="today">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Where Juri works today</div>
+      <h2>We started with citizenship cases</h2>
+      <p class="lead">German citizenship by descent is about as paperwork-heavy as legal work gets: documents that are decades old, in several languages, and long official forms. That made it a good place to start. Here is what Juri knows about it so far.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>3</b><span>legal routes, each with its conditions</span></div>
+      <div class="stat"><b>24</b><span>conditions, each with its source in the law</span></div>
+      <div class="stat"><b>27</b><span>documents and official forms</span></div>
+      <div class="stat"><b>2–4 min</b><span>to prepare a case, in our tests</span></div>
+    </div>
+    <div class="next reveal">
+      <p>Juri can learn any practice area that runs on documents, forms and a fixed procedure. Which one comes next depends on the offices we work with.</p>
+      <a class="btn navy" href="#pilot">Tell us about your practice area <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ pilot -->
+<section class="pilot dark" id="pilot">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Work with us</div>
+      <h2>Try Juri on your own cases</h2>
+      <p class="lead">We're running pilots with a few law offices. Your lawyers use Juri on real cases and tell us what works and what doesn't.</p>
+    </div>
+    <div class="pilot-grid">
+      <div class="box reveal">
+        <div class="mock-label">What we ask</div>
+        <ul>
+          <li><span class="n">1</span><div><b>Real cases</b><span>A handful of cases that your lawyers work on together with Juri.</span></div></li>
+          <li><span class="n">2</span><div><b>Your feedback</b><span>Your lawyers tell us where Juri got it right, where it got it wrong and what is missing.</span></div></li>
+        </ul>
+      </div>
+      <div class="box reveal d1">
+        <div class="mock-label">What your office gets</div>
+        <ul>
+          <li><span class="n"><svg class="ico"><use href="#i-check"/></svg></span><div><b>Cases ready for decision</b><span>By the time a lawyer opens a case, it has been read and checked and the forms are filled in.</span></div></li>
+          <li><span class="n"><svg class="ico"><use href="#i-check"/></svg></span><div><b>Client data that stays private</b><span>Files are read inside your office, and names are replaced before anything leaves it.</span></div></li>
+          <li><span class="n"><svg class="ico"><use href="#i-check"/></svg></span><div><b>Free access to Juri for 3 months</b><span>That is how long the pilot runs.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="closing reveal">
+      <div>
+        <h3>The next step is a 30-minute meeting where we show you Juri on a test case.</h3>
+        <p>Dan Zlotnikov · <a href="mailto:dan@danzlotnikov.com">dan@danzlotnikov.com</a> · <a href="tel:+972555531137">055-553-1137</a></p>
+      </div>
+      <a class="btn gold" href="mailto:dan@danzlotnikov.com?subject=A%20demo%20of%20Juri&amp;body=Hello%20Dan%2C%0A%0AWe%20would%20like%20to%20see%20Juri.%0A%0AOffice%3A%20%0APractice%20areas%3A%20%0AGood%20times%20for%20a%2030-minute%20meeting%3A%20">Book a 30-minute demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ questions -->
+<section class="faq">
+  <div class="wrap">
+    <div class="head center reveal">
+      <div class="eyebrow">Questions</div>
+      <h2>Questions you might have</h2>
+    </div>
+    <div class="reveal">
+      <details>
+        <summary>Does Juri replace lawyers?<svg class="ico"><use href="#i-plus"/></svg></summary>
+        <p>No. Juri does the reading, the checking and the form filling. The legal judgment, the advice to the client and anything that gets sent out stay with your lawyers.</p>
+      </details>
+      <details>
+        <summary>Where does our clients' data go?<svg class="ico"><use href="#i-plus"/></svg></summary>
+        <p>Client files are read inside your office. Juri does use an outside AI model for part of the work, but names, ID numbers and contact details are replaced with placeholders before any text is sent to it. The real ones are put back only inside your office.</p>
+      </details>
+      <details>
+        <summary>How do we know that what Juri says is right?<svg class="ico"><use href="#i-plus"/></svg></summary>
+        <p>You check it, and Juri makes that quick. Each fact links to the document and the line it came from, and each rule links to its source in the law. If two documents disagree, you see both. If Juri doesn't know something, it goes on the list of questions for the client.</p>
+      </details>
+      <details>
+        <summary>Which languages does it read?<svg class="ico"><use href="#i-plus"/></svg></summary>
+        <p>Hebrew, English and German today, including old handwritten and printed records. Clients can write and send documents in their own language, and Juri reads them as they are.</p>
+      </details>
+      <details>
+        <summary>Which practice areas does it cover?<svg class="ico"><use href="#i-plus"/></svg></summary>
+        <p>Right now, German citizenship by descent. Juri can learn any practice area that runs on documents, official forms and a fixed procedure, and we'll add the next ones together with the offices in the pilot.</p>
+      </details>
+      <details>
+        <summary>What does a pilot need from us?<svg class="ico"><use href="#i-plus"/></svg></summary>
+        <p>A handful of real cases, and honest feedback from your lawyers on what Juri prepared. We set Juri up to follow your office's steps and templates. It's free for the three months of the pilot.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><span class="mark">J</span>Juri</a>
+      <span>AI for law offices. Juri gets the case ready and your lawyers decide it.</span>
+      <div class="right">
+        <a href="mailto:dan@danzlotnikov.com">dan@danzlotnikov.com</a>
+        <a href="tel:+972555531137">055-553-1137</a>
+      </div>
+    </div>
+    <p class="fine">Juri is software for law offices. It does not give legal advice; the lawyers who use it do. The people and documents shown on this page are made-up examples, not real clients. © 2026 Juri.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
